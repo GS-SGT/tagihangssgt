@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring Tagihan Kontrak — GS Sangatta Field 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   PERTAMINA DESIGN SYSTEM
+   Primary: #E8202A (Pertamina Red)
+   Secondary: #003D7A (Pertamina Blue)
+   Accent: #F5A623 (Gold)
+   ═══════════════════════════════════════════════ */
+:root {
+  /* Brand */
+  --red:       #E8202A;
+  --red-dark:  #C01820;
+  --red-light: #FF4D56;
+  --red-bg:    #FEF2F2;
+  --red-bg2:   #FDE8E9;
+  --blue:      #003D7A;
+  --blue-mid:  #0055A8;
+  --blue-light:#1E7FD8;
+  --blue-bg:   #EFF6FF;
+  --gold:      #F5A623;
+  --gold-bg:   #FFF8EC;
+
+  /* Neutrals */
+  --white:     #FFFFFF;
+  --gray-50:   #F9FAFB;
+  --gray-100:  #F3F4F6;
+  --gray-200:  #E5E7EB;
+  --gray-300:  #D1D5DB;
+  --gray-400:  #9CA3AF;
+  --gray-500:  #6B7280;
+  --gray-600:  #4B5563;
+  --gray-700:  #374151;
+  --gray-800:  #1F2937;
+  --gray-900:  #111827;
+
+  /* Semantic */
+  --success:   #059669;
+  --success-bg:#ECFDF5;
+  --success-light:#34D399;
+  --warning:   #D97706;
+  --warning-bg:#FFFBEB;
+  --danger:    #DC2626;
+  --danger-bg: #FEF2F2;
+  --info:      #0284C7;
+  --info-bg:   #F0F9FF;
+  --purple:    #7C3AED;
+  --purple-bg: #F5F3FF;
+
+  /* Typography */
+  --font:      'Plus Jakarta Sans', sans-serif;
+  --mono:      'DM Mono', monospace;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+  --shadow:    0 2px 8px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.12), 0 4px 12px rgba(0,0,0,.08);
+
+  /* Radius */
+  --r-sm: 6px;
+  --r:    10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--gray-50);
+  color: var(--gray-800);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+/* ══════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════ */
+header {
+  background: var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,61,122,.3);
+}
+.hdr-top {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 58px;
+  padding: 0 28px;
+}
+.hdr-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-right: 1px solid rgba(255,255,255,.15);
+  padding-right: 20px;
+  margin-right: 20px;
+}
+.hdr-logo {
+  width: 38px; height: 38px;
+  background: var(--red);
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: white;
+  letter-spacing: -0.5px;
+  box-shadow: 0 2px 8px rgba(232,32,42,.4);
+  flex-shrink: 0;
+}
+.hdr-logo-flame {
+  font-size: 20px;
+  line-height: 1;
+}
+.hdr-text {}
+.hdr-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+.hdr-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,.6);
+  margin-top: 1px;
+}
+.hdr-badge {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85);
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.hdr-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255,255,255,.45);
+  white-space: nowrap;
+}
+.fb-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gray-400);
+  flex-shrink: 0;
+  transition: background .3s;
+}
+.fb-dot.connected    { background: var(--success-light); box-shadow: 0 0 6px var(--success-light); }
+.fb-dot.connecting   { background: var(--gold); animation: fbpulse 1s ease-in-out infinite; }
+.fb-dot.disconnected { background: var(--danger); }
+@keyframes fbpulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* loading overlay */
+.fb-loading {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,61,122,.85);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  backdrop-filter: blur(8px);
+}
+.fb-loading-spinner {
+  width: 48px; height: 48px;
+  border: 3px solid rgba(255,255,255,.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.fb-loading-title { font-size: 18px; font-weight: 700; color: white; }
+.fb-loading-sub { font-size: 13px; color: rgba(255,255,255,.6); }
+
+.hdr-save-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255,255,255,.45);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.hdr-date {
+  font-size: 11px;
+  color: rgba(255,255,255,.55);
+  margin-right: 8px;
+}
+
+/* ── HEADER NAV STRIP ──────────────────────── */
+.hdr-strip {
+  background: rgba(0,0,0,.15);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+}
+.hdr-strip-lbl {
+  font-size: 10px;
+  color: rgba(255,255,255,.4);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-right: 8px;
+}
+.strip-pill {
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,.6);
+  cursor: pointer;
+  transition: all .15s;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font);
+}
+.strip-pill:hover { color: white; background: rgba(255,255,255,.1); }
+.strip-pill.on { color: white; background: var(--red); border-color: var(--red); box-shadow: 0 2px 8px rgba(232,32,42,.4); }
+
+/* ══════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+  border: 1px solid transparent;
+  outline: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+.btn-ghost {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.2); color: white; }
+.btn-primary {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 2px 8px rgba(232,32,42,.35);
+}
+.btn-primary:hover { background: var(--red-dark); box-shadow: 0 4px 12px rgba(232,32,42,.45); transform: translateY(-1px); }
+.btn-secondary {
+  background: white;
+  color: var(--gray-700);
+  border-color: var(--gray-200);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover { border-color: var(--gray-300); box-shadow: var(--shadow); }
+.btn-success {
+  background: var(--success);
+  color: white;
+  box-shadow: 0 2px 8px rgba(5,150,105,.3);
+}
+.btn-success:hover { background: #047857; transform: translateY(-1px); }
+.btn-success.is-done {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: #A7F3D0;
+  box-shadow: none;
+}
+.btn-success.is-done:hover { background: #D1FAE5; }
+.btn-danger-ghost {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: #FCA5A5;
+}
+.btn-danger-ghost:hover { background: #FEE2E2; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 4px; }
+.btn-icon { padding: 6px; border-radius: var(--r-sm); }
+
+/* ══════════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════════ */
+.wrap { max-width: 1400px; margin: 0 auto; padding: 24px 28px; }
+
+/* ══════════════════════════════════════════════
+   KPI CARDS
+══════════════════════════════════════════════ */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.kpi-card {
+  background: white;
+  border-radius: var(--r);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-100);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gray-200);
+}
+.kpi-card.kpi-total::before { background: var(--blue); }
+.kpi-card.kpi-lunas::before { background: var(--success); }
+.kpi-card.kpi-finance::before { background: var(--info); }
+.kpi-card.kpi-routing::before { background: var(--purple); }
+.kpi-card.kpi-proses::before { background: var(--gold); }
+.kpi-card.kpi-belum::before { background: var(--warning); }
+.kpi-card.kpi-late::before { background: var(--danger); }
+.kpi-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.kpi-card.kpi-total .kpi-icon { background: var(--blue-bg); }
+.kpi-card.kpi-lunas .kpi-icon { background: var(--success-bg); }
+.kpi-card.kpi-finance .kpi-icon { background: var(--info-bg); }
+.kpi-card.kpi-routing .kpi-icon { background: var(--purple-bg); }
+.kpi-card.kpi-proses .kpi-icon { background: var(--gold-bg); }
+.kpi-card.kpi-belum .kpi-icon { background: var(--warning-bg); }
+.kpi-card.kpi-late .kpi-icon { background: var(--danger-bg); }
+.kpi-label { font-size: 11px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.kpi-value { font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+.kpi-card.kpi-total .kpi-value { color: var(--blue); }
+.kpi-card.kpi-lunas .kpi-value { color: var(--success); }
+.kpi-card.kpi-finance .kpi-value { color: var(--info); }
+.kpi-card.kpi-routing .kpi-value { color: var(--purple); }
+.kpi-card.kpi-proses .kpi-value { color: var(--warning); }
+.kpi-card.kpi-belum .kpi-value { color: var(--gold); }
+.kpi-card.kpi-late .kpi-value { color: var(--danger); }
+.kpi-sub { font-size: 11px; color: var(--gray-400); margin-top: 3px; }
+
+/* ══════════════════════════════════════════════
+   ALERT BANNER
+══════════════════════════════════════════════ */
+.alert-banner {
+  display: none;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--danger-bg);
+  border: 1px solid #FCA5A5;
+  border-left: 4px solid var(--danger);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  animation: alertPulse 3s ease-in-out infinite;
+}
+.alert-banner.show { display: flex; }
+@keyframes alertPulse {
+  0%,100% { border-left-color: var(--danger); }
+  50% { border-left-color: #FCA5A5; }
+}
+.alert-icon-wrap {
+  width: 36px; height: 36px;
+  background: var(--danger);
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.alert-body { flex: 1; }
+.alert-title { font-weight: 700; color: var(--danger); font-size: 14px; }
+.alert-detail { font-size: 12px; color: var(--gray-600); margin-top: 4px; line-height: 1.7; }
+
+/* ══════════════════════════════════════════════
+   TOOLBAR
+══════════════════════════════════════════════ */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.toolbar-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--gray-800);
+  letter-spacing: -0.3px;
+}
+.toolbar-count {
+  background: var(--blue-bg);
+  color: var(--blue-mid);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1.5px solid var(--gray-200);
+  background: white;
+  color: var(--gray-500);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  box-shadow: var(--shadow-sm);
+}
+.filter-btn:hover { border-color: var(--gray-300); color: var(--gray-700); }
+.filter-btn.on { border-color: var(--blue); color: var(--blue); background: var(--blue-bg); box-shadow: 0 0 0 3px rgba(0,85,168,.1); }
+.filter-btn.on.f-late { border-color: var(--danger); color: var(--danger); background: var(--danger-bg); box-shadow: 0 0 0 3px rgba(220,38,38,.1); }
+.filter-btn.on.f-done { border-color: var(--success); color: var(--success); background: var(--success-bg); box-shadow: 0 0 0 3px rgba(5,150,105,.1); }
+.spacer { flex: 1; }
+
+/* legend */
+.legend { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gray-500); font-weight: 500; }
+.leg-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════════
+   CONTRACT CARD
+══════════════════════════════════════════════ */
+.clist { display: flex; flex-direction: column; gap: 10px; }
+
+.ccard {
+  background: white;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--gray-100);
+  overflow: hidden;
+  transition: box-shadow .2s, border-color .2s;
+}
+.ccard:hover { box-shadow: var(--shadow-md); }
+.ccard.has-late { border-color: #FCA5A5; }
+.ccard.all-ok { border-color: #A7F3D0; }
+
+/* card header */
+.chead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: background .15s;
+  position: relative;
+}
+.chead:hover { background: var(--gray-50); }
+
+/* left accent bar */
+.ccard.has-late .chead::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--danger);
+  border-radius: 0 2px 2px 0;
+}
+.ccard.all-ok .chead::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--success);
+  border-radius: 0 2px 2px 0;
+}
+
+.chevron-wrap {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gray-200);
+  display: grid; place-items: center;
+  color: var(--gray-400);
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: all .2s;
+  background: white;
+}
+.ccard.has-late .chevron-wrap { border-color: #FCA5A5; color: var(--danger); }
+.chevron-wrap.open { background: var(--blue); border-color: var(--blue); color: white; transform: rotate(90deg); }
+
+/* vendor avatar */
+.vendor-avatar {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--blue-bg);
+  display: grid; place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--blue-mid);
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.cinfo { flex: 1; min-width: 0; }
+.cname {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-800);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmeta {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.cmeta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+.cmeta-item svg { opacity: .6; }
+
+/* tipe badge */
+.tipe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.tipe-reguler { background: var(--blue-bg); color: var(--blue-mid); }
+.tipe-pwp { background: var(--purple-bg); color: var(--purple); }
+.tipe-air { background: var(--info-bg); color: var(--info); }
+
+/* month dots */
+.month-dots { display: flex; gap: 3px; flex-shrink: 0; }
+.mdot {
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  background: var(--gray-200);
+  border: 1.5px solid var(--gray-200);
+  transition: all .2s;
+  cursor: default;
+  position: relative;
+}
+.mdot.paid     { background: var(--success); border-color: var(--success); }
+.mdot.routing  { background: var(--purple); border-color: var(--purple); }
+.mdot.finance  { background: var(--info); border-color: var(--info); }
+.mdot.partial  { background: var(--gold); border-color: var(--gold); }
+.mdot.pending  { background: var(--warning); border-color: #FCD34D; }
+.mdot.late     { background: var(--danger); border-color: var(--danger); }
+.mdot.future   { background: var(--gray-100); border-color: var(--gray-200); }
+.mdot.cur      { box-shadow: 0 0 0 3px rgba(0,85,168,.25); border-color: var(--blue-mid); }
+
+/* card right: nilai */
+.cnilai {
+  text-align: right;
+  flex-shrink: 0;
+  min-width: 140px;
+}
+.cnilai-val {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gray-800);
+}
+.cnilai-sub { font-size: 10px; color: var(--gray-400); margin-top: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+
+.cactions { display: flex; gap: 6px; flex-shrink: 0; }
+
+/* ══════════════════════════════════════════════
+   BILLING PANEL
+══════════════════════════════════════════════ */
+.cpanel { display: none; border-top: 1.5px solid var(--gray-100); background: var(--gray-50); }
+.cpanel.open { display: block; }
+
+/* month tabs */
+.mtabs-wrap {
+  border-bottom: 1.5px solid var(--gray-200);
+  background: white;
+  display: flex;
+  gap: 0;
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-300) transparent;
+}
+.mtabs-wrap::-webkit-scrollbar { height: 4px; }
+.mtabs-wrap::-webkit-scrollbar-track { background: transparent; }
+.mtabs-wrap::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 99px; }
+.mtabs-wrap::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+.mtab {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-500);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2.5px solid transparent;
+  transition: all .15s;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: -1.5px;
+}
+.mtab:hover { color: var(--gray-700); }
+.mtab.on { color: var(--blue); border-bottom-color: var(--blue); }
+.mtab.cur-month { }
+.mtab-dot {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.mtab-dot.paid    { background: var(--success); }
+.mtab-dot.routing { background: var(--purple); }
+.mtab-dot.finance { background: var(--info); }
+.mtab-dot.partial { background: var(--gold); }
+.mtab-dot.pending { background: var(--warning); }
+.mtab-dot.late    { background: var(--danger); }
+.mtab-dot.future  { background: var(--gray-300); }
+
+/* month content */
+.mcontent { padding: 20px 24px 24px; }
+
+/* month header */
+.month-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.month-hdr-left {}
+.month-hdr-title { font-size: 18px; font-weight: 800; color: var(--gray-800); letter-spacing: -0.4px; }
+.month-hdr-sub { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+.month-hdr-right { display: flex; align-items: center; gap: 10px; }
+
+/* overall status badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.status-badge.paid    { background: var(--success-bg); color: var(--success); border: 1.5px solid #A7F3D0; }
+.status-badge.routing { background: var(--purple-bg); color: var(--purple); border: 1.5px solid #C4B5FD; }
+.status-badge.finance { background: var(--info-bg); color: var(--info); border: 1.5px solid #BAE6FD; }
+.status-badge.partial { background: var(--gold-bg); color: var(--warning); border: 1.5px solid #FCD34D; }
+.status-badge.pending { background: var(--warning-bg); color: var(--warning); border: 1.5px solid #FDE68A; }
+.status-badge.late    { background: var(--danger-bg); color: var(--danger); border: 1.5px solid #FCA5A5; }
+.status-badge.future  { background: var(--gray-100); color: var(--gray-500); border: 1.5px solid var(--gray-200); }
+
+/* MARK ALL DONE BAR */
+.mark-done-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--r);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: all .2s;
+}
+.mark-done-bar.is-done {
+  background: var(--success-bg);
+  border-color: #A7F3D0;
+  box-shadow: 0 0 0 4px rgba(5,150,105,.08);
+}
+.mark-done-info { display: flex; align-items: center; gap: 10px; }
+.mark-done-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--gray-100);
+  display: grid; place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.is-done .mark-done-icon { background: #D1FAE5; }
+.mark-done-text {}
+.mark-done-label { font-size: 13px; font-weight: 700; color: var(--gray-700); }
+.is-done .mark-done-label { color: var(--success); }
+.mark-done-desc { font-size: 11px; color: var(--gray-500); margin-top: 1px; }
+
+/* ── PIPELINE STEPS ────────────────────────── */
+.pipeline { display: flex; flex-direction: column; gap: 6px; }
+
+.step-card {
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+  box-shadow: var(--shadow-sm);
+}
+.step-card.done { border-color: #A7F3D0; box-shadow: 0 0 0 3px rgba(5,150,105,.06); }
+.step-card.done .step-left { background: var(--success-bg); }
+
+.step-row {
+  display: flex;
+  align-items: stretch;
+}
+
+/* checkbox col */
+.step-left {
+  width: 72px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  cursor: pointer;
+  background: var(--gray-50);
+  border-right: 1.5px solid var(--gray-200);
+  transition: background .15s;
+  gap: 5px;
+}
+.step-left:hover { background: #ECFDF5; }
+.step-card.done .step-left { background: var(--success-bg); border-right-color: #A7F3D0; }
+.step-left:hover { background: #DCFCE7; }
+
+.checkmark {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--gray-300);
+  display: grid; place-items: center;
+  transition: all .2s;
+  background: white;
+}
+.checkmark.checked {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: 0 2px 8px rgba(5,150,105,.35);
+}
+.checkmark svg { opacity: 0; transition: opacity .15s; }
+.checkmark.checked svg { opacity: 1; }
+.step-num-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray-400);
+}
+.step-card.done .step-num-lbl { color: var(--success); }
+
+/* step body */
+.step-body {
+  flex: 1;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.step-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.step-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+.step-quick {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: var(--gray-100);
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gray-600);
+  font-family: var(--mono);
+}
+.step-chip.green { background: var(--success-bg); color: var(--success); }
+.step-desc {
+  font-size: 11px;
+  color: var(--gray-500);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+/* fields grid */
+.step-fields {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--gray-100);
+}
+.step-fields.show { display: grid; }
+.field-grp {}
+.field-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--gray-500);
+  margin-bottom: 4px;
+}
+.field-input {
+  width: 100%;
+  background: var(--gray-50);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--r-sm);
+  color: var(--gray-800);
+  padding: 7px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field-input:focus {
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(30,127,216,.12);
+  background: white;
+}
+.field-input.money { text-align: right; }
+
+/* step right status */
+.step-right {
+  width: 100px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1.5px solid var(--gray-100);
+  padding: 0 14px;
+}
+.step-status {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.step-status.done    { background: var(--success-bg); color: var(--success); }
+.step-status.pending { background: var(--gray-100); color: var(--gray-400); }
+.step-status.late    { background: var(--danger-bg); color: var(--danger); }
+
+/* connector */
+.step-connector {
+  display: flex;
+  align-items: center;
+  height: 8px;
+  padding-left: 35px;
+  gap: 0;
+}
+.step-connector-line {
+  width: 1.5px;
+  height: 100%;
+  background: var(--gray-200);
+  margin: 0 auto;
+  width: 36px;
+  height: 1.5px;
+  background: var(--gray-200);
+}
+
+/* deadline warning */
+.deadline-warn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.deadline-warn.warn { background: var(--warning-bg); color: var(--warning); }
+.deadline-warn.over { background: var(--danger-bg); color: var(--danger); }
+.deadline-warn.ok   { background: var(--success-bg); color: var(--success); }
+
+/* notes */
+.notes-section {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.notes-textarea {
+  flex: 1;
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--r);
+  color: var(--gray-700);
+  padding: 10px 14px;
+  font-family: var(--font);
+  font-size: 12px;
+  resize: none;
+  outline: none;
+  height: 56px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.notes-textarea:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(30,127,216,.1); }
+.notes-textarea::placeholder { color: var(--gray-400); }
+.saved-flash {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+  display: none;
+  margin-top: 4px;
+}
+.saved-flash.show { display: block; }
+
+/* ══════════════════════════════════════════════
+   EMPTY STATE
+══════════════════════════════════════════════ */
+.empty-state {
+  background: white;
+  border-radius: var(--r-lg);
+  border: 2px dashed var(--gray-200);
+  padding: 60px 40px;
+  text-align: center;
+}
+.empty-state-icon { font-size: 48px; margin-bottom: 16px; opacity: .5; }
+.empty-state-title { font-size: 18px; font-weight: 700; color: var(--gray-600); margin-bottom: 8px; }
+.empty-state-sub { font-size: 13px; color: var(--gray-400); }
+
+/* ══════════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════════ */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 500;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  padding: 20px;
+}
+.overlay.open { display: grid; animation: fadein .2s ease; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: white;
+  border-radius: var(--r-xl);
+  width: 620px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideup .25s ease;
+}
+@keyframes slideup {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+.modal-hd {
+  padding: 20px 24px 16px;
+  border-bottom: 1.5px solid var(--gray-100);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+}
+.modal-hd-icon {
+  width: 40px; height: 40px;
+  background: var(--blue-bg);
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.modal-title { font-size: 17px; font-weight: 800; color: var(--gray-800); letter-spacing: -0.3px; }
+.modal-sub { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+.modal-bd { padding: 20px 24px; }
+.modal-ft {
+  padding: 14px 24px;
+  border-top: 1.5px solid var(--gray-100);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+}
+
+/* form */
+.fg { margin-bottom: 16px; }
+.fl {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--gray-500);
+  margin-bottom: 5px;
+}
+.fi, .fs {
+  width: 100%;
+  background: var(--gray-50);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--r-sm);
+  color: var(--gray-800);
+  padding: 9px 12px;
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  transition: all .15s;
+}
+.fi:focus, .fs:focus {
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(30,127,216,.12);
+  background: white;
+}
+.fs option { background: white; }
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fn { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
+
+/* tipe selector cards */
+.tipe-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.tipe-card {
+  border: 2px solid var(--gray-200);
+  border-radius: var(--r);
+  padding: 12px;
+  cursor: pointer;
+  transition: all .15s;
+  text-align: center;
+}
+.tipe-card:hover { border-color: var(--gray-300); }
+.tipe-card.selected { border-color: var(--blue); background: var(--blue-bg); }
+.tipe-card-icon { font-size: 24px; margin-bottom: 6px; }
+.tipe-card-name { font-size: 12px; font-weight: 700; color: var(--gray-700); }
+.tipe-card-desc { font-size: 10px; color: var(--gray-500); margin-top: 2px; }
+.tipe-card.selected .tipe-card-name { color: var(--blue); }
+
+/* section divider in modal */
+.modal-section {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--gray-400);
+  padding: 12px 0 8px;
+  border-top: 1.5px solid var(--gray-100);
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  .fr { grid-template-columns: 1fr; }
+  .tipe-cards { grid-template-columns: 1fr; }
+  .step-right { display: none; }
+  .hdr-top { padding: 0 16px; }
+  .hdr-strip { padding: 0 16px; }
+  .wrap { padding: 16px; }
+  .month-dots { display: none; }
+}
+</style>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<!-- FIREBASE LOADING OVERLAY -->
+<div class="fb-loading" id="fbLoading">
+  <div class="fb-loading-spinner"></div>
+  <div class="fb-loading-title">Menghubungkan ke Database...</div>
+  <div class="fb-loading-sub">GS Sangatta · Firebase Realtime Database</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header>
+  <div class="hdr-top">
+    <div class="hdr-brand">
+      <div class="hdr-logo"><div class="hdr-logo-flame">🔥</div></div>
+      <div class="hdr-text">
+        <div class="hdr-title">Monitoring Tagihan Kontrak GS</div>
+        <div class="hdr-sub">GS Sangatta Field · Pertamina EP Asset 5</div>
+      </div>
+    </div>
+    <span class="hdr-badge">2026</span>
+    <div class="hdr-right">
+      <span class="hdr-date" id="hdrDate"></span>
+      <div class="fb-status" id="fbStatus">
+        <div class="fb-dot connecting" id="fbDot"></div>
+        <span id="fbStatusLbl">Menghubungkan...</span>
+      </div>
+      <div class="hdr-save-info" id="hdrSaveInfo">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="lastSaveLbl">—</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="refreshBtn" onclick="doRefresh()" title="Refresh data">
+        <svg id="refreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+        Refresh
+      </button>
+      <button class="btn btn-primary btn-sm" onclick="openAdd()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Tambah Kontrak
+      </button>
+    </div>
+  </div>
+  <div class="hdr-strip">
+    <span class="hdr-strip-lbl">Filter</span>
+    <button class="strip-pill on" onclick="setF('all',this)">Semua</button>
+    <button class="strip-pill f-late" onclick="setF('late',this)">🔴 Terlambat</button>
+    <button class="strip-pill" onclick="setF('partial',this)">🔄 Proses PR/PO/SA</button>
+    <button class="strip-pill" onclick="setF('routing',this)">✍ Routing TTD</button>
+    <button class="strip-pill" onclick="setF('finance',this)">🏦 Di Finance</button>
+    <button class="strip-pill f-done" onclick="setF('paid',this)">✅ Lunas</button>
+    <div style="width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 4px"></div>
+    <button class="strip-pill" id="maintab-catatan" onclick="switchMainTab('catatan')">📝 Catatan Lain</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<div id="page-kontrak">
+<div class="wrap">
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-total">
+      <div class="kpi-icon">📋</div>
+      <div class="kpi-label">Total Kontrak</div>
+      <div class="kpi-value" id="sTotal">0</div>
+      <div class="kpi-sub">aktif 2026</div>
+    </div>
+    <div class="kpi-card kpi-lunas">
+      <div class="kpi-icon">✅</div>
+      <div class="kpi-label">Lunas</div>
+      <div class="kpi-value" id="sPaid">0</div>
+      <div class="kpi-sub">tagihan dibayar</div>
+    </div>
+    <div class="kpi-card kpi-finance">
+      <div class="kpi-icon">🏦</div>
+      <div class="kpi-label">Di Finance</div>
+      <div class="kpi-value" id="sFinance">0</div>
+      <div class="kpi-sub">maks 3 minggu</div>
+    </div>
+    <div class="kpi-card kpi-routing">
+      <div class="kpi-icon">✍</div>
+      <div class="kpi-label">Routing TTD</div>
+      <div class="kpi-value" id="sRouting">0</div>
+      <div class="kpi-sub">Iqbal → Asman → FM</div>
+    </div>
+    <div class="kpi-card kpi-proses">
+      <div class="kpi-icon">🔄</div>
+      <div class="kpi-label">Proses</div>
+      <div class="kpi-value" id="sPartial">0</div>
+      <div class="kpi-sub">PR / PO / SA</div>
+    </div>
+    <div class="kpi-card kpi-belum">
+      <div class="kpi-icon">⏳</div>
+      <div class="kpi-label">Belum</div>
+      <div class="kpi-value" id="sPending">0</div>
+      <div class="kpi-sub">belum diproses</div>
+    </div>
+    <div class="kpi-card kpi-late">
+      <div class="kpi-icon">⚠️</div>
+      <div class="kpi-label">Terlambat</div>
+      <div class="kpi-value" id="sLate">0</div>
+      <div class="kpi-sub">perlu tindakan</div>
+    </div>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert-banner" id="alertBox">
+    <div class="alert-icon-wrap">⚠️</div>
+    <div class="alert-body">
+      <div class="alert-title"><span id="alertN">0</span> tagihan terlambat — segera tindak lanjuti!</div>
+      <div class="alert-detail" id="alertItems"></div>
+    </div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar" style="margin-bottom:14px">
+    <div class="toolbar-title">Daftar Kontrak</div>
+    <div class="toolbar-count" id="toolbarCount">0 kontrak</div>
+    <div class="spacer"></div>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--success)"></div>Lunas</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--info)"></div>Finance</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--purple)"></div>Routing</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div>Proses</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--warning)"></div>Belum</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--danger)"></div>Late</div>
+    </div>
+  </div>
+
+  <div class="clist" id="cList"></div>
+
+</div>
+
+</div><!-- /wrap -->
+</div><!-- /page-kontrak -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: CATATAN LAIN
+══════════════════════════════════════════ -->
+<div id="page-catatan" style="display:none">
+<div class="wrap">
+  <div class="catatan-layout">
+    <!-- SIDEBAR: list catatan -->
+    <div class="catatan-sidebar">
+      <div class="cat-sidebar-hd">
+        <div class="cat-sidebar-title">📝 Catatan</div>
+        <button class="btn btn-primary btn-xs" onclick="newCatatan()">+ Baru</button>
+      </div>
+      <div class="cat-list" id="catList"></div>
+    </div>
+
+    <!-- EDITOR -->
+    <div class="catatan-editor" id="catEditor">
+      <div class="cat-empty" id="catEmpty">
+        <div class="cat-empty-icon">📝</div>
+        <div class="cat-empty-title">Pilih atau Buat Catatan</div>
+        <div class="cat-empty-sub">Klik <strong>+ Baru</strong> untuk membuat catatan baru,<br>atau pilih catatan yang sudah ada di sebelah kiri.</div>
+      </div>
+      <div id="catEditorInner" style="display:none">
+        <div class="cat-editor-hd">
+          <div class="cat-editor-hd-left">
+            <input class="cat-title-input" id="catTitle" placeholder="Judul catatan..." oninput="onCatChange()">
+            <div class="cat-meta-row">
+              <select class="cat-tag-select" id="catTag" onchange="onCatChange()">
+                <option value="umum">📌 Umum</option>
+                <option value="penting">🔴 Penting</option>
+                <option value="info">ℹ️ Info</option>
+                <option value="todo">📋 To-Do</option>
+                <option value="selesai">✅ Selesai</option>
+              </select>
+              <span class="cat-date-lbl" id="catDateLbl"></span>
+            </div>
+          </div>
+          <div class="cat-editor-hd-right">
+            <button class="btn btn-secondary btn-sm" onclick="saveCatatan()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/></svg>
+              Simpan
+            </button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deleteCatatan()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+              Hapus
+            </button>
+          </div>
+        </div>
+        <div class="cat-editor-body">
+          <textarea class="cat-textarea" id="catBody" placeholder="Tulis catatan di sini...&#10;&#10;Bisa berisi:&#10;• Informasi penting&#10;• Reminder&#10;• Progress update&#10;• Kendala & solusi&#10;• Apapun yang perlu dicatat!" oninput="onCatChange()"></textarea>
+        </div>
+        <div class="cat-saved-bar">
+          <span class="cat-saved-msg" id="catSavedMsg">✓ Tersimpan</span>
+          <span class="cat-char-count" id="catCharCount">0 karakter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /page-catatan -->
+
+<!-- ══════════════════════════════════════════
+     MODAL: TAMBAH/EDIT KONTRAK
+══════════════════════════════════════════ -->
+<div class="overlay" id="mK">
+<div class="modal">
+  <div class="modal-hd">
+    <div class="modal-hd-icon">📋</div>
+    <div>
+      <div class="modal-title" id="mKTitle">Tambah Kontrak</div>
+      <div class="modal-sub">GS Sangatta Field 2026</div>
+    </div>
+    <button class="btn btn-secondary btn-icon" style="margin-left:auto" onclick="closeM('mK')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="modal-bd">
+    <div class="fg">
+      <label class="fl">Nama / Pekerjaan *</label>
+      <input class="fi" id="fNama" placeholder="Misal: Jasa Pengelolaan Mess 2026">
+    </div>
+    <div class="fr">
+      <div class="fg">
+        <label class="fl">No. Kontrak</label>
+        <input class="fi" id="fNoK" placeholder="KTR-SGT/2026/001">
+      </div>
+      <div class="fg">
+        <label class="fl">Vendor *</label>
+        <input class="fi" id="fVendor" placeholder="PT. Nama Vendor">
+      </div>
+    </div>
+    <div class="fr">
+      <div class="fg">
+        <label class="fl">Tanggal Mulai *</label>
+        <input class="fi" id="fMulai" type="date">
+      </div>
+      <div class="fg">
+        <label class="fl">Tanggal Berakhir *</label>
+        <input class="fi" id="fAkhir" type="date">
+      </div>
+    </div>
+    <div class="fr">
+      <div class="fg">
+        <label class="fl">Nilai Kontrak Total (Rp)</label>
+        <input class="fi" id="fNilai" type="number" placeholder="0" style="text-align:right">
+      </div>
+      <div class="fg">
+        <label class="fl">Nilai Tagihan / Bulan (Rp)</label>
+        <input class="fi" id="fNilaiB" type="number" placeholder="0 jika tidak tetap" style="text-align:right">
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl" style="margin-bottom:10px">Tipe Kontrak</label>
+      <div class="tipe-cards">
+        <div class="tipe-card selected" data-tipe="reguler" onclick="selectTipe('reguler')">
+          <div class="tipe-card-icon">📄</div>
+          <div class="tipe-card-name">Reguler</div>
+          <div class="tipe-card-desc">Invoice masuk → PR → PO → SA → TTD → Finance</div>
+        </div>
+        <div class="tipe-card" data-tipe="pwp" onclick="selectTipe('pwp')">
+          <div class="tipe-card-icon">🏢</div>
+          <div class="tipe-card-name">PWP</div>
+          <div class="tipe-card-desc">GS yang handle dari awal s/d submit finance</div>
+        </div>
+        <div class="tipe-card" data-tipe="air" onclick="selectTipe('air')">
+          <div class="tipe-card-icon">💧</div>
+          <div class="tipe-card-name">Tagihan Air</div>
+          <div class="tipe-card-desc">PR/PO/SA dulu baru vendor buat tagihan</div>
+        </div>
+      </div>
+      <input type="hidden" id="fTipe" value="reguler">
+    </div>
+    <div class="fg">
+      <label class="fl">Catatan</label>
+      <input class="fi" id="fCat" placeholder="No. Vendor, catatan khusus...">
+    </div>
+  </div>
+  <div class="modal-ft">
+    <button class="btn btn-secondary" onclick="closeM('mK')">Batal</button>
+    <button class="btn btn-primary" onclick="saveKontrak()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      Simpan Kontrak
+    </button>
+  </div>
+</div>
+</div>
+
+<script>
+function selectTipe(val){
+  document.getElementById('fTipe').value=val;
+  document.querySelectorAll('.tipe-card').forEach(c=>{
+    c.classList.toggle('selected', c.dataset.tipe===val);
+  });
+}
+
+// ══════════════════════════════════════════════
+// STEP DEFINITIONS
+// ══════════════════════════════════════════════
+const STEPS_REGULER = [
+  { key:'inv_masuk', lbl:'Invoice',  name:'Invoice Vendor Masuk',         desc:'Vendor mengirimkan tagihan fisik ke GS. Cek kelengkapan & kebenaran dokumen.', fields:['no_inv','tgl_inv','nilai'] },
+  { key:'pr',        lbl:'PR',       name:'Buat Purchase Request (PR)',    desc:'Buat PR di SAP setelah invoice vendor diterima & dicek oleh tim GS.', fields:['no_pr','tgl_pr'] },
+  { key:'po',        lbl:'PO',       name:'Purchase Order (PO) Terbit',   desc:'PO dibuat setelah PR di-release Bu Minah. Request pagi → PO terbit sore hari.', fields:['no_po','tgl_po'] },
+  { key:'sa',        lbl:'SA',       name:'Buat Service Acceptance (SA)', desc:'SA dibuat setelah PO selesai. Minta release ke Bu Minah.', fields:['no_sa','tgl_sa'] },
+  { key:'routing',   lbl:'Routing',  name:'Routing TTD',                  desc:'Gabung SA + dok tagihan → sign here + paraf Mas Iqbal → Asman GS Zona → TTD Pak FM. Submit hari ini → keluar besok.', fields:['tgl_iqbal','tgl_asman','tgl_fm'] },
+  { key:'bon_p2p',   lbl:'Bon P2P', name:'Buat Bon P2P',                  desc:'Buatkan Bon P2P base on SA yang sudah di-release, lalu informasikan ke vendor.', fields:['no_p2p','tgl_p2p'] },
+  { key:'finance',   lbl:'Finance',  name:'Submit ke Finance',             desc:'Dokumen lengkap dikirim ke Finance. Pembayaran maksimal 3 minggu setelah masuk.', fields:['tgl_submit','est_bayar'] },
+  { key:'bayar',     lbl:'Bayar',    name:'Pembayaran Diterima ✓',        desc:'Konfirmasi pembayaran sudah diterima vendor. Tagihan bulan ini selesai.', fields:['tgl_bayar','nilai_bayar'] },
+];
+const STEPS_AIR = [
+  { key:'pr',        lbl:'PR',       name:'Buat Purchase Request (PR)',    desc:'Buat PR lebih dulu (khusus tagihan air) sebelum invoice vendor masuk.', fields:['no_pr','tgl_pr'] },
+  { key:'po',        lbl:'PO',       name:'Purchase Order (PO) Terbit',   desc:'PO dibuat setelah PR di-release.', fields:['no_po','tgl_po'] },
+  { key:'sa',        lbl:'SA',       name:'Buat Service Acceptance (SA)', desc:'SA dibuat setelah PO, lalu dikirimkan ke vendor sebagai dasar tagihan.', fields:['no_sa','tgl_sa'] },
+  { key:'inv_masuk', lbl:'Invoice',  name:'Invoice dari Vendor (setelah SA)', desc:'Vendor membuat tagihan setelah menerima SA dari GS. Terima invoice fisik.', fields:['no_inv','tgl_inv','nilai'] },
+  { key:'routing',   lbl:'Routing',  name:'Routing TTD',                  desc:'Gabung SA + invoice → TTD Mas Iqbal → Asman GS Zona → TTD Pak FM.', fields:['tgl_iqbal','tgl_asman','tgl_fm'] },
+  { key:'bon_p2p',   lbl:'Bon P2P', name:'Buat Bon P2P',                  desc:'Bon P2P base on SA yang sudah di-release.', fields:['no_p2p','tgl_p2p'] },
+  { key:'finance',   lbl:'Finance',  name:'Submit ke Finance',             desc:'Submit ke Finance. Maks terbayar 3 minggu.', fields:['tgl_submit','est_bayar'] },
+  { key:'bayar',     lbl:'Bayar',    name:'Pembayaran Diterima ✓',        desc:'Konfirmasi pembayaran diterima vendor.', fields:['tgl_bayar','nilai_bayar'] },
+];
+const STEPS_PWP = STEPS_REGULER;
+function getSteps(tipe){ return tipe==='air'?STEPS_AIR:STEPS_REGULER; }
+
+const FLBL = {
+  no_inv:'No. Invoice', tgl_inv:'Tgl Invoice', nilai:'Nilai Tagihan (Rp)',
+  no_pr:'No. PR', tgl_pr:'Tgl PR', no_po:'No. PO', tgl_po:'Tgl PO',
+  no_sa:'No. SA', tgl_sa:'Tgl SA',
+  tgl_iqbal:'Tgl TTD Mas Iqbal', tgl_asman:'Tgl TTD Asman', tgl_fm:'Tgl TTD FM',
+  no_p2p:'No. Bon P2P', tgl_p2p:'Tgl P2P',
+  tgl_submit:'Tgl Submit Finance', est_bayar:'Est. Tgl Bayar',
+  tgl_bayar:'Tgl Bayar', nilai_bayar:'Nilai Dibayarkan (Rp)',
+};
+const FTYPE = {
+  tgl_inv:'date',tgl_pr:'date',tgl_po:'date',tgl_sa:'date',
+  tgl_iqbal:'date',tgl_asman:'date',tgl_fm:'date',
+  tgl_p2p:'date',tgl_submit:'date',est_bayar:'date',tgl_bayar:'date',
+  nilai:'number',nilai_bayar:'number',
+};
+
+// ══════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════
+const MONTHS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
+const MFULL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+let DB={contracts:[]};
+let _editId=null, _activeF='all';
+let _openCards = new Set();   // track which card IDs are open
+let _activeMonths = {};       // track active month per card {cardId: monthKey}
+let _localWrite = false;      // flag: we wrote to Firebase, ignore next listener callback
+let _initialized = false;     // flag: first load done
+let _tabScrollPos = {};       // track month tab scroll position per card {cardId: scrollLeft}
+
+// Firebase refs (set after init)
+let fbDB = null;
+let fbRefKontrak = null;
+let fbRefCatatan = null;
+let _fbSaveTimer = null;
+
+function initFirebase() {
+  const config = {
+    databaseURL: "https://tagihan-gs-sgt-default-rtdb.asia-southeast1.firebasedatabase.app"
+  };
+  const app = firebase.initializeApp(config);
+  fbDB = firebase.database();
+  fbRefKontrak = fbDB.ref('tagihan_kontrak');
+  fbRefCatatan = fbDB.ref('catatan_lain');
+
+  // Connection state monitor
+  fbDB.ref('.info/connected').on('value', snap => {
+    const connected = snap.val();
+    const dot = document.getElementById('fbDot');
+    const lbl = document.getElementById('fbStatusLbl');
+    if (connected) {
+      dot.className = 'fb-dot connected';
+      lbl.textContent = 'Terhubung';
+    } else {
+      dot.className = 'fb-dot disconnected';
+      lbl.textContent = 'Offline';
+    }
+  });
+
+  // Realtime listener — kontrak
+  fbRefKontrak.on('value', snap => {
+    // If we triggered this write ourselves, skip re-render to avoid flicker/rollback
+    if (_localWrite) {
+      _localWrite = false;
+      document.getElementById('fbLoading').style.display = 'none';
+      updateLastSave();
+      return;
+    }
+
+    const val = snap.val();
+    if (val && val.contracts && val.contracts.length > 0) {
+      if (val.schemaVer === 3) {
+        DB = val;
+      } else {
+        // Old schema — overwrite
+        DB.schemaVer = 3;
+        _localWrite = true;
+        fbRefKontrak.set(DB);
+      }
+    } else {
+      // Empty — seed
+      DB.schemaVer = 3;
+      _localWrite = true;
+      fbRefKontrak.set(DB);
+    }
+
+    document.getElementById('fbLoading').style.display = 'none';
+
+    if (!_initialized) {
+      _initialized = true;
+      render();
+    } else {
+      // Data changed from another device/tab — re-render
+      render();
+    }
+    updateLastSave();
+  }, err => {
+    console.error('Firebase read error:', err);
+    document.getElementById('fbLoading').style.display = 'none';
+    try { const r=localStorage.getItem('gs_v5'); if(r) DB=JSON.parse(r); } catch(e) {}
+    _initialized = true;
+    render();
+  });
+
+  // Realtime listener — catatan
+  fbRefCatatan.on('value', snap => {
+    const val = snap.val();
+    if (val && val.notes) CAT = val;
+    renderCatList();
+  });
+}
+
+function load() {
+  // legacy fallback only — actual load is via Firebase listener
+  try { const r=localStorage.getItem('gs_v5'); if(r) DB=JSON.parse(r); } catch(e) {}
+}
+
+function save() {
+  // Render immediately from local state — do not wait for Firebase
+  render();
+  updateLastSave();
+
+  // Debounce Firebase write
+  clearTimeout(_fbSaveTimer);
+  _fbSaveTimer = setTimeout(() => {
+    if (fbRefKontrak) {
+      _localWrite = true; // tell listener to ignore our own write
+      fbRefKontrak.set(DB)
+        .catch(e => { console.error('Firebase write error:', e); _localWrite = false; });
+    } else {
+      localStorage.setItem('gs_v5', JSON.stringify(DB));
+    }
+  }, 600);
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+function nowKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function isPast(k){ return k<nowKey(); }
+function isCurr(k){ return k===nowKey(); }
+function months(s,e){
+  const arr=[],c=new Date(s);c.setDate(1);
+  const en=new Date(e);en.setDate(1);
+  while(c<=en){ arr.push(c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0')); c.setMonth(c.getMonth()+1); }
+  return arr;
+}
+function mlbl(k){ const[y,m]=k.split('-'); return MONTHS[parseInt(m)-1]+' '+y; }
+function rp(n){
+  if(!n||n==0) return '—';
+  if(n>=1e9) return 'Rp '+(n/1e9).toFixed(2)+'M';
+  if(n>=1e6) return 'Rp '+(n/1e6).toFixed(1)+'jt';
+  return 'Rp '+Number(n).toLocaleString('id-ID');
+}
+
+// ══════════════════════════════════════════════
+// STATUS
+// ══════════════════════════════════════════════
+function deriveStatus(t,mk,tipe){
+  if(!t){ return isPast(mk)?'late':(isCurr(mk)?'pending':'future'); }
+  const steps=getSteps(tipe);
+  if(t[steps[steps.length-1].key]?.checked) return 'paid';
+  if(t['finance']?.checked) return 'finance';
+  if(t['routing']?.checked) return 'routing';
+  if(steps.some(s=>t[s.key]?.checked)) return 'partial';
+  if(isPast(mk)) return 'late';
+  if(isCurr(mk)) return 'pending';
+  return 'future';
+}
+
+function stInfo(s){
+  const m={
+    paid:    {lbl:'Lunas',       cls:'paid',    dot:'paid',    icon:'✅', emoji:'✅'},
+    finance: {lbl:'Di Finance',  cls:'finance', dot:'finance', icon:'🏦', emoji:'🏦'},
+    routing: {lbl:'Routing TTD', cls:'routing', dot:'routing', icon:'✍', emoji:'✍️'},
+    partial: {lbl:'Sedang Proses',cls:'partial',dot:'partial', icon:'🔄', emoji:'🔄'},
+    pending: {lbl:'Belum Diproses',cls:'pending',dot:'pending',icon:'⏳',emoji:'⏳'},
+    late:    {lbl:'Terlambat',   cls:'late',    dot:'late',    icon:'⚠️', emoji:'🔴'},
+    future:  {lbl:'Belum Aktif', cls:'future',  dot:'future',  icon:'—',  emoji:'—'},
+  };
+  return m[s]||m.future;
+}
+
+// ══════════════════════════════════════════════
+// SUMMARY
+// ══════════════════════════════════════════════
+function updateSummary(){
+  const now=nowKey();
+  let paid=0,finance=0,routing=0,partial=0,pending=0,late=0;
+  const lateItems=[];
+  DB.contracts.forEach(c=>{
+    months(c.mulai,c.akhir).forEach(mk=>{
+      const t=(c.tagihan||{})[mk];
+      const st=deriveStatus(t,mk,c.tipe);
+      if(mk===now||isPast(mk)){
+        if(st==='paid') paid++;
+        else if(st==='finance') finance++;
+        else if(st==='routing') routing++;
+        else if(st==='partial') partial++;
+        else if(st==='pending') pending++;
+        else if(st==='late'){ late++; lateItems.push(mlbl(mk)+' — '+c.nama.slice(0,35)); }
+      }
+    });
+  });
+  document.getElementById('sTotal').textContent=DB.contracts.length;
+  document.getElementById('sPaid').textContent=paid;
+  document.getElementById('sFinance').textContent=finance;
+  document.getElementById('sRouting').textContent=routing;
+  document.getElementById('sPartial').textContent=partial;
+  document.getElementById('sPending').textContent=pending;
+  document.getElementById('sLate').textContent=late;
+  const ab=document.getElementById('alertBox');
+  if(late>0){
+    ab.classList.add('show');
+    document.getElementById('alertN').textContent=late;
+    document.getElementById('alertItems').innerHTML=lateItems.slice(0,5).map(x=>'• '+x).join('<br>')+(lateItems.length>5?'<br>... dan '+(lateItems.length-5)+' lainnya':'');
+  } else ab.classList.remove('show');
+}
+
+// ══════════════════════════════════════════════
+// FILTER
+// ══════════════════════════════════════════════
+function setF(f,el){
+  // switch back to kontrak page if on catatan
+  document.getElementById('page-kontrak').style.display='block';
+  document.getElementById('page-catatan').style.display='none';
+  document.getElementById('maintab-catatan').classList.remove('on');
+  _activeF=f;
+  document.querySelectorAll('.strip-pill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  renderList();
+}
+function cOk(c){
+  if(_activeF==='all') return true;
+  return months(c.mulai,c.akhir).some(mk=>{
+    const st=deriveStatus((c.tagihan||{})[mk],mk,c.tipe);
+    if(_activeF==='late') return st==='late';
+    if(_activeF==='partial') return st==='partial';
+    if(_activeF==='routing') return st==='routing';
+    if(_activeF==='finance') return st==='finance';
+    if(_activeF==='paid') return st==='paid';
+    return false;
+  });
+}
+
+// ══════════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════════
+function render(){ updateSummary(); renderList(); }
+
+function renderList(){
+  const el=document.getElementById('cList');
+  const filtered=DB.contracts.filter(cOk);
+  document.getElementById('toolbarCount').textContent=filtered.length+' kontrak';
+  if(filtered.length===0){
+    el.innerHTML=DB.contracts.length===0
+      ?`<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-title">Belum Ada Kontrak</div><div class="empty-state-sub">Klik <strong>+ Tambah Kontrak</strong> untuk mulai monitoring tagihan</div></div>`
+      :`<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-title">Tidak Ada Hasil</div><div class="empty-state-sub">Tidak ada kontrak yang cocok dengan filter yang dipilih</div></div>`;
+    return;
+  }
+  el.innerHTML=filtered.map(renderCard).join('');
+  // Restore open panels + scroll positions
+  _openCards.forEach(id=>{
+    const p=document.getElementById('cp-'+id);
+    const ch=document.getElementById('chv-'+id);
+    if(p){ p.classList.add('open'); }
+    if(ch){ ch.classList.add('open'); }
+    const tw=document.getElementById('mtw-'+id);
+    if(tw && _tabScrollPos[id]){
+      requestAnimationFrame(()=>{ tw.scrollLeft = _tabScrollPos[id]; });
+    }
+  });
+}
+
+
+
+function vendorInitials(vendor){
+  return vendor.replace(/^(PT\.|CV\.|UD\.|Persatuan\s)/i,'').trim().split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'??';
+}
+
+function renderCard(c){
+  const ms=months(c.mulai,c.akhir);
+  let hasLate=false, allOk=true;
+  const dots=ms.map(mk=>{
+    const st=deriveStatus((c.tagihan||{})[mk],mk,c.tipe);
+    if(st==='late') hasLate=true;
+    if(st!=='paid'&&st!=='future') allOk=false;
+    const si=stInfo(st);
+    return `<div class="mdot ${si.dot}${isCurr(mk)?' cur':''}" title="${mlbl(mk)}: ${si.lbl}"></div>`;
+  }).join('');
+  const bCls=hasLate?'has-late':(allOk&&ms.length>0?'all-ok':'');
+  const tipeBadge={
+    reguler:`<span class="tipe-badge tipe-reguler">Reguler</span>`,
+    pwp:`<span class="tipe-badge tipe-pwp">PWP</span>`,
+    air:`<span class="tipe-badge tipe-air">💧 Air</span>`,
+  }[c.tipe]||'';
+
+  return `
+<div class="ccard ${bCls}" id="cc-${c.id}">
+  <div class="chead" onclick="toggleCard('${c.id}')">
+    <div class="chevron-wrap${_openCards.has(c.id)?" open":""}" id="chv-${c.id}">▶</div>
+    <div class="vendor-avatar">${vendorInitials(c.vendor)}</div>
+    <div class="cinfo">
+      <div class="cname">${c.nama} ${tipeBadge}</div>
+      <div class="cmeta">
+        <div class="cmeta-item">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          ${c.vendor}
+        </div>
+        ${c.noK&&c.noK!=='—'?`<div class="cmeta-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>${c.noK}</div>`:''}
+        <div class="cmeta-item">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          ${ms.length} bulan
+        </div>
+        ${c.nilaiB?`<div class="cmeta-item" style="color:var(--blue-mid);font-weight:700">${rp(c.nilaiB)}/bln</div>`:''}
+      </div>
+    </div>
+    <div class="month-dots">${dots}</div>
+    <div class="cnilai">
+      <div class="cnilai-val">${rp(c.nilai)||'—'}</div>
+      <div class="cnilai-sub">Nilai Kontrak</div>
+    </div>
+    <div class="cactions" onclick="event.stopPropagation()">
+      <button class="btn btn-secondary btn-icon btn-sm" title="Edit" onclick="openEdit('${c.id}')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </button>
+      <button class="btn btn-danger-ghost btn-icon btn-sm" title="Hapus" onclick="delC('${c.id}')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="cpanel${_openCards.has(c.id)?" open":""}" id="cp-${c.id}">
+    ${renderPanel(c,ms)}
+  </div>
+</div>`;
+}
+
+function renderPanel(c,ms){
+  const now=nowKey();
+  const tabs=ms.map((mk,i)=>{
+    const st=deriveStatus((c.tagihan||{})[mk],mk,c.tipe);
+    const si=stInfo(st);
+    const isOn=mk===now||(i===0&&!ms.includes(now));
+    return `<div class="mtab${isOn?' on':''}${isCurr(mk)?' cur-month':''}" id="mt-${c.id}-${mk}" onclick="switchMonth('${c.id}','${mk}')">
+      ${mlbl(mk)}${isCurr(mk)?'&nbsp;<span style="font-size:9px;background:var(--blue);color:white;padding:1px 5px;border-radius:99px">NOW</span>':''}
+      <span class="mtab-dot ${si.dot}"></span>
+    </div>`;
+  }).join('');
+  const contents=ms.map((mk,i)=>{
+    const _sm2=_activeMonths[c.id]; const isOn=_sm2 ? mk===_sm2 : (mk===now||(i===0&&!ms.includes(now)));
+    return `<div id="mc-${c.id}-${mk}" style="display:${isOn?'block':'none'}">${renderMonthContent(c,mk)}</div>`;
+  }).join('');
+  return `<div class="mtabs-wrap" id="mtw-${c.id}" onscroll="_tabScrollPos['${c.id}']=this.scrollLeft">${tabs}</div><div>${contents}</div>`;
+}
+
+function renderMonthContent(c,mk){
+  const t=(c.tagihan||{})[mk]||{};
+  const st=deriveStatus(t,mk,c.tipe);
+  const si=stInfo(st);
+  const steps=getSteps(c.tipe);
+  const allChecked=steps.every(s=>t[s.key]?.checked);
+
+  function deadlineBar(sd){
+    if(!sd?.tgl_submit) return '';
+    const submitD=new Date(sd.tgl_submit);
+    const deadD=new Date(submitD); deadD.setDate(deadD.getDate()+21);
+    const today=new Date(); today.setHours(0,0,0,0);
+    const diff=Math.ceil((deadD-today)/(1000*60*60*24));
+    if(diff<0) return `<div class="deadline-warn over">⚠️ Pembayaran melewati batas 3 minggu (telat ${Math.abs(diff)} hari)</div>`;
+    if(diff<=7) return `<div class="deadline-warn warn">⏰ Sisa ${diff} hari sebelum batas pembayaran 3 minggu</div>`;
+    return `<div class="deadline-warn ok">✅ Estimasi bayar: ${deadD.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</div>`;
+  }
+
+  const stepsHtml=steps.map((step,idx)=>{
+    const sd=t[step.key]||{};
+    const checked=!!sd.checked;
+    const fieldsHtml=step.fields.map(f=>{
+      const isMoney=f==='nilai'||f==='nilai_bayar';
+      return `<div class="field-grp">
+        <div class="field-lbl">${FLBL[f]||f}</div>
+        <input class="field-input${isMoney?' money':''}" type="${FTYPE[f]||'text'}" placeholder="${isMoney?'0':''}" value="${sd[f]||''}" onchange="updateF('${c.id}','${mk}','${step.key}','${f}',this.value)">
+      </div>`;
+    }).join('');
+
+    // quick chips when done
+    let chips='';
+    if(checked){
+      const parts=[];
+      ['no_pr','no_po','no_sa','no_inv','no_p2p'].forEach(k=>{ if(sd[k]) parts.push(sd[k]); });
+      ['tgl_pr','tgl_po','tgl_sa','tgl_inv','tgl_fm','tgl_submit','tgl_bayar'].forEach(k=>{ if(sd[k]){ parts.push(sd[k]); return; } });
+      if(sd.nilai) parts.push(rp(parseFloat(sd.nilai)));
+      if(sd.nilai_bayar) parts.push('Bayar: '+rp(parseFloat(sd.nilai_bayar)));
+      if(parts.length) chips=parts.slice(0,3).map(p=>`<span class="step-chip green">${p}</span>`).join('');
+    }
+
+    const badgeCls=checked?'done':(isPast(mk)?'late':'pending');
+    const badgeTxt=checked?'✓ Selesai':(isPast(mk)&&idx===0?'Terlambat':'Pending');
+    const deadlineHtml=step.key==='finance'?deadlineBar(sd):'';
+
+    const connector=idx<steps.length-1?`<div style="height:6px;padding-left:35px"><div style="width:1.5px;height:100%;background:var(--gray-200);margin:0 2px"></div></div>`:'';
+
+    return `
+    <div class="step-card${checked?' done':''}" id="sr-${c.id}-${mk}-${step.key}">
+      <div class="step-row">
+        <div class="step-left${checked?' checked':''}" onclick="toggleStep('${c.id}','${mk}','${step.key}')">
+          <div class="checkmark${checked?' checked':''}">
+            <svg width="13" height="11" viewBox="0 0 13 11" fill="none"><path d="M1.5 5.5L5 9L11.5 1.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="step-num-lbl">${step.lbl}</div>
+        </div>
+        <div class="step-body">
+          <div class="step-name-row">
+            <span class="step-name">${step.name}</span>
+            <div class="step-quick">${chips}</div>
+          </div>
+          <div class="step-desc">${step.desc}</div>
+          ${deadlineHtml}
+          <div class="step-fields${checked?' show':''}" id="sf-${c.id}-${mk}-${step.key}">
+            ${fieldsHtml}
+          </div>
+        </div>
+        <div class="step-right">
+          <div class="step-status ${badgeCls}" id="sb-${c.id}-${mk}-${step.key}">${badgeTxt}</div>
+        </div>
+      </div>
+    </div>
+    ${connector}`;
+  }).join('');
+
+  return `
+  <div class="mcontent" id="mcon-${c.id}-${mk}">
+    <div class="month-hdr">
+      <div class="month-hdr-left">
+        <div class="month-hdr-title">${mlbl(mk)}${isCurr(mk)?'&nbsp;<span style="font-size:12px;background:var(--blue);color:white;padding:2px 10px;border-radius:99px;font-weight:600;vertical-align:middle">Bulan Ini</span>':''}</div>
+        <div class="month-hdr-sub">${c.vendor} · ${c.tipe==='pwp'?'PWP':c.tipe==='air'?'Tagihan Air':'Reguler'}${c.nilaiB?' · '+rp(c.nilaiB)+'/bln':''}</div>
+      </div>
+      <div class="month-hdr-right">
+        <div class="status-badge ${si.cls}" id="ob-${c.id}-${mk}">${si.emoji} ${si.lbl}</div>
+        <button class="btn btn-danger-ghost btn-xs" onclick="resetMonth('${c.id}','${mk}')">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- MARK ALL DONE -->
+    <div class="mark-done-bar${allChecked?' is-done':''}" id="mdb-${c.id}-${mk}">
+      <div class="mark-done-info">
+        <div class="mark-done-icon">${allChecked?'✅':'📋'}</div>
+        <div class="mark-done-text">
+          <div class="mark-done-label">${allChecked?'Tagihan Bulan Ini LUNAS':'Tandai Semua Selesai Sekaligus'}</div>
+          <div class="mark-done-desc">${allChecked?'Semua tahap sudah selesai & dibayarkan':'Gunakan jika semua tahap PR → Bayar sudah beres'}</div>
+        </div>
+      </div>
+      <button class="btn${allChecked?' btn-success is-done':' btn-success'}" onclick="markAllDone('${c.id}','${mk}',${!allChecked})">
+        ${allChecked
+          ?`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg> Buka Kembali`
+          :`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Tandai Semua LUNAS`}
+      </button>
+    </div>
+
+    <div class="pipeline">${stepsHtml}</div>
+
+    <div class="notes-section">
+      <textarea class="notes-textarea" placeholder="Catatan / kendala bulan ini..." id="nota-${c.id}-${mk}" onchange="saveNote('${c.id}','${mk}',this.value)">${t.catatan||''}</textarea>
+      <div>
+        <button class="btn btn-secondary btn-sm" onclick="doSaveNote('${c.id}','${mk}')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/></svg>
+          Simpan
+        </button>
+        <div class="saved-flash" id="sm-${c.id}-${mk}">✓ Tersimpan!</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════
+// INTERACTIONS
+// ══════════════════════════════════════════════
+function toggleCard(id){
+  const p=document.getElementById('cp-'+id);
+  const ch=document.getElementById('chv-'+id);
+  p.classList.toggle('open');
+  const isOpen = p.classList.contains('open');
+  ch.classList.toggle('open', isOpen);
+  if(isOpen) _openCards.add(id); else _openCards.delete(id);
+}
+
+function switchMonth(cid,mk){
+  const c=DB.contracts.find(x=>x.id===cid); if(!c) return;
+  _activeMonths[cid] = mk;
+  months(c.mulai,c.akhir).forEach(m=>{
+    const tab=document.getElementById('mt-'+cid+'-'+m);
+    const con=document.getElementById('mc-'+cid+'-'+m);
+    if(tab) tab.classList.toggle('on',m===mk);
+    if(con) con.style.display=m===mk?'block':'none';
+  });
+}
+
+function toggleStep(cid,mk,stepKey){
+  const c=DB.contracts.find(x=>x.id===cid); if(!c) return;
+  if(!c.tagihan) c.tagihan={};
+  if(!c.tagihan[mk]) c.tagihan[mk]={};
+  const sd=c.tagihan[mk][stepKey]||{};
+  sd.checked=!sd.checked;
+  if(sd.checked&&stepKey==='bayar'&&!sd.tgl_bayar) sd.tgl_bayar=new Date().toISOString().slice(0,10);
+  c.tagihan[mk][stepKey]=sd;
+  save();
+  // re-render month content for accuracy
+  const con=document.getElementById('mc-'+cid+'-'+mk);
+  if(con) con.innerHTML=renderMonthContent(c,mk);
+  refreshDot(cid,mk,c);
+  updateSummary();
+}
+
+function updateF(cid,mk,stepKey,field,val){
+  const c=DB.contracts.find(x=>x.id===cid); if(!c) return;
+  if(!c.tagihan) c.tagihan={};
+  if(!c.tagihan[mk]) c.tagihan[mk]={};
+  if(!c.tagihan[mk][stepKey]) c.tagihan[mk][stepKey]={};
+  c.tagihan[mk][stepKey][field]=val;
+  save();
+}
+
+function saveNote(cid,mk,val){
+  const c=DB.contracts.find(x=>x.id===cid); if(!c) return;
+  if(!c.tagihan) c.tagihan={};
+  if(!c.tagihan[mk]) c.tagihan[mk]={};
+  c.tagihan[mk].catatan=val; save();
+}
+
+function doSaveNote(cid,mk){
+  const ta=document.getElementById('nota-'+cid+'-'+mk);
+  if(ta) saveNote(cid,mk,ta.value);
+  const sm=document.getElementById('sm-'+cid+'-'+mk);
+  if(sm){ sm.classList.add('show'); setTimeout(()=>sm.classList.remove('show'),2500); }
+}
+
+function markAllDone(cid,mk,setDone){
+  const c=DB.contracts.find(x=>x.id===cid); if(!c) return;
+  if(!c.tagihan) c.tagihan={};
+  if(!c.tagihan[mk]) c.tagihan[mk]={};
+  const steps=getSteps(c.tipe);
+  const today=new Date().toISOString().slice(0,10);
+  if(setDone){
+    steps.forEach(s=>{
+      if(!c.tagihan[mk][s.key]) c.tagihan[mk][s.key]={};
+      c.tagihan[mk][s.key].checked=true;
+      if(s.key==='bayar'&&!c.tagihan[mk][s.key].tgl_bayar) c.tagihan[mk][s.key].tgl_bayar=today;
+    });
+  } else {
+    steps.forEach(s=>{ if(c.tagihan[mk][s.key]) c.tagihan[mk][s.key].checked=false; });
+  }
+  save();
+  const con=document.getElementById('mc-'+cid+'-'+mk);
+  if(con) con.innerHTML=renderMonthContent(c,mk);
+  refreshDot(cid,mk,c);
+  updateSummary();
+}
+
+function resetMonth(cid,mk){
+  if(!confirm('Reset semua data tagihan '+mlbl(mk)+'?')) return;
+  const c=DB.contracts.find(x=>x.id===cid); if(!c) return;
+  if(c.tagihan) delete c.tagihan[mk];
+  save();
+  const con=document.getElementById('mc-'+cid+'-'+mk);
+  if(con) con.innerHTML=renderMonthContent(c,mk);
+  refreshDot(cid,mk,c);
+  updateSummary();
+}
+
+function refreshDot(cid,mk,c){
+  const t=(c.tagihan||{})[mk]||{};
+  const st=deriveStatus(t,mk,c.tipe);
+  const si=stInfo(st);
+  // update card header dot
+  const dot=document.querySelector(`#cc-${cid} .mdot[title^="${mlbl(mk)}"]`);
+  if(dot){ dot.className='mdot '+si.dot+(isCurr(mk)?' cur':''); dot.title=mlbl(mk)+': '+si.lbl; }
+  // update tab dot
+  const tdot=document.querySelector(`#mt-${cid}-${mk} .mtab-dot`);
+  if(tdot){ tdot.className='mtab-dot '+si.dot; }
+}
+
+// ══════════════════════════════════════════════
+// KONTRAK CRUD
+// ══════════════════════════════════════════════
+function openAdd(){
+  _editId=null;
+  document.getElementById('mKTitle').textContent='Tambah Kontrak Baru';
+  ['fNama','fNoK','fVendor','fCat'].forEach(id=>document.getElementById(id).value='');
+  ['fNilai','fNilaiB'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fMulai').value='2026-01-01';
+  document.getElementById('fAkhir').value='2026-12-31';
+  selectTipe('reguler');
+  openM('mK');
+}
+
+function openEdit(id){
+  const c=DB.contracts.find(x=>x.id===id); if(!c) return;
+  _editId=id;
+  document.getElementById('mKTitle').textContent='Edit Kontrak';
+  document.getElementById('fNama').value=c.nama||'';
+  document.getElementById('fNoK').value=c.noK||'';
+  document.getElementById('fVendor').value=c.vendor||'';
+  document.getElementById('fNilai').value=c.nilai||'';
+  document.getElementById('fNilaiB').value=c.nilaiB||'';
+  document.getElementById('fMulai').value=c.mulai||'';
+  document.getElementById('fAkhir').value=c.akhir||'';
+  selectTipe(c.tipe||'reguler');
+  document.getElementById('fCat').value=c.catatan||'';
+  openM('mK');
+}
+
+function saveKontrak(){
+  const nama=document.getElementById('fNama').value.trim();
+  const vendor=document.getElementById('fVendor').value.trim();
+  const mulai=document.getElementById('fMulai').value;
+  const akhir=document.getElementById('fAkhir').value;
+  if(!nama||!vendor||!mulai||!akhir){ alert('Nama, vendor, dan tanggal wajib diisi!'); return; }
+  if(akhir<mulai){ alert('Tanggal berakhir harus setelah mulai!'); return; }
+  const d={
+    nama,vendor,mulai,akhir,
+    noK:document.getElementById('fNoK').value.trim(),
+    nilai:parseFloat(document.getElementById('fNilai').value)||0,
+    nilaiB:parseFloat(document.getElementById('fNilaiB').value)||0,
+    tipe:document.getElementById('fTipe').value,
+    catatan:document.getElementById('fCat').value.trim(),
+  };
+  if(_editId){
+    const idx=DB.contracts.findIndex(x=>x.id===_editId);
+    if(idx>=0){ d.id=_editId; d.tagihan=DB.contracts[idx].tagihan||{}; DB.contracts[idx]=d; }
+  } else {
+    d.id=uid(); d.tagihan={}; DB.contracts.unshift(d);
+  }
+  save(); closeM('mK'); render();
+}
+
+function delC(id){
+  const c=DB.contracts.find(x=>x.id===id);
+  if(!c||!confirm('Hapus kontrak "'+c.nama+'"?\nSemua data tagihan akan hilang.')) return;
+  DB.contracts=DB.contracts.filter(x=>x.id!==id);
+  save(); render();
+}
+
+// ══════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════
+function openM(id){ document.getElementById(id).classList.add('open'); }
+function closeM(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(el=>{
+  el.addEventListener('click',function(e){ if(e.target===this) closeM(this.id); });
+});
+
+// ══════════════════════════════════════════════
+// EXPORT / IMPORT
+// ══════════════════════════════════════════════
+function doRefresh(){
+  const icon = document.getElementById('refreshIcon');
+  icon.style.transition = 'transform 0.6s ease';
+  icon.style.transform = 'rotate(360deg)';
+  setTimeout(() => { icon.style.transition = 'none'; icon.style.transform = 'rotate(0deg)'; }, 650);
+  if (fbRefKontrak) {
+    fbRefKontrak.once('value').then(snap => {
+      const val = snap.val();
+      if (val && val.contracts) DB = val;
+      render(); updateLastSave();
+    });
+    fbRefCatatan.once('value').then(snap => {
+      const val = snap.val();
+      if (val && val.notes) CAT = val;
+      renderCatList();
+    });
+  } else {
+    load(); loadCat(); render(); renderCatList(); updateLastSave();
+  }
+}
+
+function updateLastSave(){
+  const now = new Date();
+  document.getElementById('lastSaveLbl').textContent = 'Tersimpan ' + now.toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+document.getElementById('hdrDate').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+// Seed contracts (will only write to Firebase if empty)
+if(DB.contracts.length===0){
+  DB.contracts=[
+    { id:uid(), tagihan:{}, nama:'Penyediaan Kendaraan Ringan Penumpang (KRP) Beserta Driver', noK:'3900542517', vendor:'PT. Go Rental', mulai:'2024-05-01', akhir:'2027-06-20', nilai:34472574042, nilaiB:0, tipe:'reguler', catatan:'No. Vendor: 149696' },
+    { id:uid(), tagihan:{}, nama:'Jasa Penebasan Rumput, Kebersihan Jalan & Parit dan Pengangkutan Sampah', noK:'4710001911', vendor:'PT. Mitra Tata Lingkungan Baru', mulai:'2025-10-06', akhir:'2027-11-24', nilai:3182663902, nilaiB:0, tipe:'reguler', catatan:'No. Vendor: 155998' },
+    { id:uid(), tagihan:{}, nama:'Penyediaan Layanan Operasi General Service', noK:'4710002266', vendor:'PT. Gunung Teknik Mulita', mulai:'2026-04-01', akhir:'2028-05-20', nilai:4640000000, nilaiB:0, tipe:'reguler', catatan:'No. Vendor: 106476' },
+    { id:uid(), tagihan:{}, nama:'Jasa Perawatan dan Perbaikan AC (Air Conditioner) dan Alat Elektronik', noK:'4710001385', vendor:'PT. Gunung Teknik Mulita', mulai:'2025-01-15', akhir:'2027-01-14', nilai:999000000, nilaiB:0, tipe:'reguler', catatan:'No. Vendor: 106476' },
+    { id:uid(), tagihan:{}, nama:'Penyediaan Jasa Catering & Consumable Item', noK:'—', vendor:'Persatuan Wanita Patra (PWP)', mulai:'2026-01-01', akhir:'2026-12-31', nilai:0, nilaiB:0, tipe:'pwp', catatan:'No. Vendor: 138137' },
+    { id:uid(), tagihan:{}, nama:'Jasa Penyediaan Air Bersih', noK:'—', vendor:'PT. Anugerah Tekindo Perkasa', mulai:'2026-01-01', akhir:'2026-12-31', nilai:0, nilaiB:0, tipe:'air', catatan:'No. Vendor: 157835' },
+    { id:uid(), tagihan:{}, nama:'Jasa Perawatan Sipil Fasilitas Umum', noK:'4710002220', vendor:'PT. Gunung Teknik Mulita', mulai:'2026-02-01', akhir:'2029-03-22', nilai:4228002000, nilaiB:0, tipe:'reguler', catatan:'No. Vendor: 106476' },
+  ];
+}
+
+// Init Firebase (loads data + sets up realtime listeners)
+initFirebase();
+
+
+// ══════════════════════════════════════════════
+// MAIN TAB SWITCH
+// ══════════════════════════════════════════════
+function switchMainTab(tab) {
+  const isKontrak = tab === 'kontrak';
+  document.getElementById('page-kontrak').style.display = isKontrak ? 'block' : 'none';
+  document.getElementById('page-catatan').style.display = isKontrak ? 'none' : 'block';
+  document.getElementById('maintab-catatan').classList.toggle('on', !isKontrak);
+  if (!isKontrak) renderCatList();
+}
+
+// ══════════════════════════════════════════════
+// CATATAN LAIN
+// ══════════════════════════════════════════════
+let CAT = { notes: [] };
+let _activeCat = null;
+let _catDirty = false;
+let _catAutoSave = null;
+
+function loadCat() {
+  // handled by Firebase listener in initFirebase()
+  try { const r = localStorage.getItem('gs_catatan_v1'); if (r && (!CAT.notes||!CAT.notes.length)) CAT = JSON.parse(r); } catch(e) {}
+}
+function saveCatDB() {
+  if (fbRefCatatan) {
+    fbRefCatatan.set(CAT).catch(e => console.error('Firebase catatan write:', e));
+  } else {
+    localStorage.setItem('gs_catatan_v1', JSON.stringify(CAT));
+  }
+}
+
+function catTagInfo(tag) {
+  const m = {
+    umum:    { lbl:'Umum',    cls:'umum',    icon:'📌' },
+    penting: { lbl:'Penting', cls:'penting', icon:'🔴' },
+    info:    { lbl:'Info',    cls:'info',    icon:'ℹ️' },
+    todo:    { lbl:'To-Do',   cls:'todo',    icon:'📋' },
+    selesai: { lbl:'Selesai', cls:'selesai', icon:'✅' },
+  };
+  return m[tag] || m.umum;
+}
+
+function renderCatList() {
+  const el = document.getElementById('catList');
+  if (!CAT.notes.length) {
+    el.innerHTML = '<div style="padding:24px;text-align:center;font-size:12px;color:var(--gray-400)">Belum ada catatan.<br>Klik <strong>+ Baru</strong> untuk mulai.</div>';
+    return;
+  }
+  // sort by updatedAt desc
+  const sorted = [...CAT.notes].sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+  el.innerHTML = sorted.map(n => {
+    const ti = catTagInfo(n.tag);
+    const date = new Date(n.updatedAt).toLocaleDateString('id-ID', {day:'numeric', month:'short'});
+    const preview = (n.body || '').replace(/\n/g, ' ').slice(0, 60);
+    return `<div class="cat-item${_activeCat===n.id?' active':''}" onclick="openCatatan('${n.id}')">
+      <div class="cat-item-title">${n.title || 'Tanpa Judul'}</div>
+      <div class="cat-item-meta">
+        <span class="cat-tag ${ti.cls}">${ti.icon} ${ti.lbl}</span>
+        <span>${date}</span>
+      </div>
+      ${preview ? `<div class="cat-item-preview">${preview}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function newCatatan() {
+  if (_catDirty) autoSaveCat();
+  const note = {
+    id: uid(),
+    title: '',
+    body: '',
+    tag: 'umum',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  CAT.notes.unshift(note);
+  saveCatDB();
+  _activeCat = note.id;
+  renderCatList();
+  showCatEditor(note);
+  document.getElementById('catTitle').focus();
+}
+
+function openCatatan(id) {
+  if (_catDirty) autoSaveCat();
+  const note = CAT.notes.find(n => n.id === id);
+  if (!note) return;
+  _activeCat = id;
+  renderCatList();
+  showCatEditor(note);
+}
+
+function showCatEditor(note) {
+  document.getElementById('catEmpty').style.display = 'none';
+  document.getElementById('catEditorInner').style.display = 'block';
+  document.getElementById('catTitle').value = note.title || '';
+  document.getElementById('catTag').value = note.tag || 'umum';
+  document.getElementById('catBody').value = note.body || '';
+  document.getElementById('catCharCount').textContent = (note.body||'').length + ' karakter';
+  const d = new Date(note.updatedAt);
+  document.getElementById('catDateLbl').textContent = 'Terakhir: ' + d.toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  _catDirty = false;
+  document.getElementById('catSavedMsg').classList.remove('show');
+}
+
+function onCatChange() {
+  _catDirty = true;
+  const body = document.getElementById('catBody').value;
+  document.getElementById('catCharCount').textContent = body.length + ' karakter';
+  // auto-save after 1.5s idle
+  clearTimeout(_catAutoSave);
+  _catAutoSave = setTimeout(() => { if (_catDirty) autoSaveCat(); }, 1500);
+}
+
+function autoSaveCat() {
+  saveCatatan(true);
+}
+
+function saveCatatan(silent) {
+  if (!_activeCat) return;
+  const note = CAT.notes.find(n => n.id === _activeCat);
+  if (!note) return;
+  note.title = document.getElementById('catTitle').value.trim() || 'Tanpa Judul';
+  note.body = document.getElementById('catBody').value;
+  note.tag = document.getElementById('catTag').value;
+  note.updatedAt = new Date().toISOString();
+  _catDirty = false;
+  saveCatDB();
+  renderCatList();
+  const d = new Date(note.updatedAt);
+  document.getElementById('catDateLbl').textContent = 'Terakhir: ' + d.toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  if (!silent) {
+    const sm = document.getElementById('catSavedMsg');
+    sm.classList.add('show');
+    setTimeout(() => sm.classList.remove('show'), 2500);
+  }
+}
+
+function deleteCatatan() {
+  if (!_activeCat) return;
+  const note = CAT.notes.find(n => n.id === _activeCat);
+  if (!note) return;
+  if (!confirm('Hapus catatan "' + (note.title||'ini') + '"?')) return;
+  CAT.notes = CAT.notes.filter(n => n.id !== _activeCat);
+  _activeCat = null;
+  _catDirty = false;
+  saveCatDB();
+  renderCatList();
+  document.getElementById('catEmpty').style.display = 'flex';
+  document.getElementById('catEditorInner').style.display = 'none';
+}
+
+// Keyboard shortcut: Ctrl+S to save
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault();
+    if (_activeCat) saveCatatan(false);
+  }
+});
+
+</script>
+</body>
+</html>
